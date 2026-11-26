@@ -258,28 +258,53 @@ namespace RubensGames.BugReporting.Editor
                 }
                 if (!hasSaves) EditorGUILayout.HelpBox("To zgłoszenie przyszło bez save'ów.", MessageType.None);
 
-                EditorGUILayout.Space();
-                EditorGUILayout.LabelField(MiniJson.Str(r, "description"), wrap);
-                EditorGUILayout.Space();
-
                 var game = MiniJson.Obj(r, "game");
                 var player = MiniJson.Obj(r, "player");
                 var sys = MiniJson.Obj(r, "system");
                 var session = MiniJson.Obj(r, "session");
                 var saves = MiniJson.Obj(r, "saves");
-                Row("Gra", MiniJson.Str(game, "name") + " " + MiniJson.Str(game, "version") + "  (" + MiniJson.Str(game, "platform") + ", Unity " + MiniJson.Str(game, "unity") +
-                           (MiniJson.Bool(game, "editor") ? ", z edytora" : "") + ")");
-                Row("Gracz", MiniJson.Str(player, "name"), MiniJson.Str(player, "profileUrl"));
-                Row("E-mail", MiniJson.Str(r, "email"));
-                Row("System", MiniJson.Str(sys, "os"));
-                Row("CPU", MiniJson.Str(sys, "cpu") + " · " + MiniJson.Num(sys, "cpuCores") + " wątków · " + Math.Round(MiniJson.Num(sys, "ramMb") / 1024.0) + " GB RAM");
-                Row("GPU", MiniJson.Str(sys, "gpu") + " · " + Math.Round(MiniJson.Num(sys, "vramMb") / 1024.0, 1) + " GB · " + MiniJson.Str(sys, "graphicsApi"));
-                Row("Ekran", MiniJson.Str(sys, "resolution") + " · " + MiniJson.Str(sys, "fullscreen") + " · jakość: " + MiniJson.Str(sys, "quality"));
-                Row("Scena", MiniJson.Str(session, "scene") + " · czas gry " + TimeSpan.FromSeconds(MiniJson.Num(session, "playTime")).ToString(@"hh\:mm\:ss"));
-                Row("Bieżący save", MiniJson.Str(saves, "current"));
-                var custom = MiniJson.Obj(r, "custom");
-                if (custom != null) foreach (var kv in custom) Row(kv.Key, Convert.ToString(kv.Value));
-                Row("Odebrano", ShortDate(MiniJson.Str(r, "received")));
+
+                EditorGUILayout.Space();
+                using (Box("Opis gracza", new Color(0.94f, 0.27f, 0.27f)))
+                {
+                    string description = MiniJson.Str(r, "description");
+                    EditorGUILayout.LabelField(description.Length > 0 ? description : "(bez opisu)", wrap);
+                }
+
+                string nick = MiniJson.Str(player, "name"), mail = MiniJson.Str(r, "email");
+                if (nick.Length > 0 || mail.Length > 0 || MiniJson.Str(player, "profileUrl").Length > 0)
+                {
+                    using (Box("Gracz", new Color(0.23f, 0.51f, 0.96f)))
+                    {
+                        Row("Nick", nick.Length > 0 ? nick : "?", MiniJson.Str(player, "profileUrl"), "Profil Steam ↗");
+                        Row("E-mail", mail, mail.Length > 0 ? "mailto:" + mail : null, "Napisz ↗");
+                    }
+                }
+
+                using (Box("Gra i sesja", new Color(0.55f, 0.36f, 0.96f)))
+                {
+                    string build = MiniJson.Bool(game, "editor") ? "z edytora" : MiniJson.Bool(game, "devBuild") ? "development build" : "";
+                    Row("Gra", Join(MiniJson.Str(game, "name") + " " + MiniJson.Str(game, "version"), MiniJson.Str(game, "platform"), build));
+                    Row("Scena", MiniJson.Str(session, "scene"));
+                    Row("Czas gry", TimeSpan.FromSeconds(MiniJson.Num(session, "playTime")).ToString(@"hh\:mm\:ss"));
+                    Row("Bieżący save", MiniJson.Str(saves, "current"));
+                    var custom = MiniJson.Obj(r, "custom");
+                    if (custom != null) foreach (var kv in custom) Row(kv.Key, Convert.ToString(kv.Value));
+                    Row("Czas u gracza", MiniJson.Str(session, "timeLocal"));
+                    Row("Odebrano", ShortDate(MiniJson.Str(r, "received")));
+                    Row("Silnik", "Unity " + MiniJson.Str(game, "unity"));
+                }
+
+                using (Box("Sprzęt", new Color(0.08f, 0.72f, 0.65f)))
+                {
+                    Row("System", MiniJson.Str(sys, "os"));
+                    Row("Procesor", Join(MiniJson.Str(sys, "cpu"), MiniJson.Num(sys, "cpuCores") > 0 ? MiniJson.Num(sys, "cpuCores") + " wątków" : ""));
+                    Row("Pamięć", MiniJson.Num(sys, "ramMb") > 0 ? Math.Round(MiniJson.Num(sys, "ramMb") / 1024.0) + " GB RAM" : "");
+                    Row("Karta graf.", Join(MiniJson.Str(sys, "gpu"), MiniJson.Num(sys, "vramMb") > 0 ? Math.Round(MiniJson.Num(sys, "vramMb") / 1024.0, 1) + " GB" : "",
+                        MiniJson.Str(sys, "graphicsApi")));
+                    Row("Ekran", Join(MiniJson.Str(sys, "resolution"), MiniJson.Str(sys, "fullscreen"),
+                        MiniJson.Str(sys, "quality").Length > 0 ? "jakość: " + MiniJson.Str(sys, "quality") : ""));
+                }
 
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("Pliki", EditorStyles.boldLabel);
@@ -309,14 +334,31 @@ namespace RubensGames.BugReporting.Editor
             }
         }
 
-        static void Row(string label, string value, string url = null)
+        static string Join(params string[] parts)
+        {
+            return string.Join(" · ", parts.Select(p => (p ?? "").Trim()).Where(p => p.Length > 0));
+        }
+
+        // A framed group with a coloured title, closed by Dispose (use with "using").
+        static IDisposable Box(string title, Color color)
+        {
+            var scope = new EditorGUILayout.VerticalScope(EditorStyles.helpBox);
+            var style = new GUIStyle(EditorStyles.miniBoldLabel);
+            style.normal.textColor = EditorGUIUtility.isProSkin ? Color.Lerp(color, Color.white, 0.35f) : Color.Lerp(color, Color.black, 0.25f);
+            Rect rect = GUILayoutUtility.GetRect(new GUIContent(title.ToUpperInvariant()), style);
+            EditorGUI.DrawRect(new Rect(rect.x, rect.y + 2, 3, rect.height - 4), color);
+            GUI.Label(new Rect(rect.x + 8, rect.y, rect.width - 8, rect.height), title.ToUpperInvariant(), style);
+            return scope;
+        }
+
+        static void Row(string label, string value, string url = null, string urlLabel = "Otwórz ↗")
         {
             if (string.IsNullOrWhiteSpace(value)) return;
             using (new EditorGUILayout.HorizontalScope())
             {
-                EditorGUILayout.LabelField(label, GUILayout.Width(90));
+                EditorGUILayout.LabelField(label, EditorStyles.miniLabel, GUILayout.Width(86));
                 EditorGUILayout.SelectableLabel(value, EditorStyles.wordWrappedLabel, GUILayout.Height(EditorGUIUtility.singleLineHeight));
-                if (!string.IsNullOrEmpty(url) && GUILayout.Button("Steam ↗", GUILayout.Width(70))) Application.OpenURL(url);
+                if (!string.IsNullOrEmpty(url) && GUILayout.Button(urlLabel, EditorStyles.miniButton, GUILayout.Width(100))) Application.OpenURL(url);
             }
         }
 

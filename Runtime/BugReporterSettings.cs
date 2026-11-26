@@ -51,8 +51,8 @@ namespace RubensGames.BugReporting
         [Tooltip("Open the report window with a key. Turn off if the game opens it from its own menu (BugReporter.Open()).")]
         public bool enableHotkey = true;
         public KeyCode hotkey = KeyCode.F8;
-        [Tooltip("Set Time.timeScale to 0 while the window is open.")]
-        public bool pauseWhileOpen = true;
+        [Tooltip("Set Time.timeScale to 0 while the window is open. Off by default: the game keeps running behind the window.")]
+        public bool pauseWhileOpen = false;
         [Tooltip("Unlock and show the mouse cursor while the window is open.")]
         public bool showCursorWhileOpen = true;
         [Tooltip("After a crash, open the window on the next launch with the crash files attached.")]

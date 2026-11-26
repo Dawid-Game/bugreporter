@@ -1,6 +1,6 @@
 {
   "name": "com.rubensgames.bugreporter",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Rubens Bug Reporter",
   "description": "In-game bug reports for Rubens Games titles. Players send a report (title, description, screenshot, logs, save files, system specification, Steam name) straight to a task board in the studio Organizer; developers browse the reports in the Unity editor and start the game on the player's save.",
   "unity": "2021.3",
