@@ -14,7 +14,10 @@ namespace RubensGames.BugReporting.Editor
 
         string _server = DefaultServer;
         string _boardName = "";
-        string _username = "", _password = "", _pastedKey = "";
+        string _username = "";
+        // never written anywhere: not to the window layout, not to the project — only sent to the server when logging in
+        [NonSerialized] string _password = "";
+        [NonSerialized] string _pastedKey = "";
         string _message = "";
         MessageType _messageType = MessageType.Info;
         bool _busy;
