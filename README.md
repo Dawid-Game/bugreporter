@@ -12,7 +12,7 @@ Zgłoszenia błędów prosto z gry na board w Organizerze (`rubensgames.dev`), z
 Package Manager ▸ `+` ▸ *Add package from git URL*:
 
 ```
-https://<adres-repo>/rubens-bug-reporter.git
+https://github.com/Dawid-Game/bugreporter.git
 ```
 
 Konkretna wersja: dopisz `#v0.1.0`. Wymaga Unity 2021.3 lub nowszego.
