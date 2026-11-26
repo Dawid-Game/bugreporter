@@ -1,0 +1,18 @@
+{
+    "name": "RubensGames.BugReporter.Editor",
+    "rootNamespace": "RubensGames.BugReporting.Editor",
+    "references": [
+        "RubensGames.BugReporter"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

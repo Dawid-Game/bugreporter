@@ -1,0 +1,7 @@
+# Windows / editors
+Thumbs.db
+.DS_Store
+.vs/
+.idea/
+*.csproj
+*.sln

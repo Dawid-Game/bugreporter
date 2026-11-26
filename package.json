@@ -1,0 +1,23 @@
+{
+  "name": "com.rubensgames.bugreporter",
+  "version": "0.1.0",
+  "displayName": "Rubens Bug Reporter",
+  "description": "In-game bug reports for Rubens Games titles. Players send a report (title, description, screenshot, logs, save files, system specification, Steam name) straight to a task board in the studio Organizer; developers browse the reports in the Unity editor and start the game on the player's save.",
+  "unity": "2021.3",
+  "keywords": [
+    "bug",
+    "report",
+    "feedback",
+    "qa"
+  ],
+  "author": {
+    "name": "Rubens Games",
+    "url": "https://rubensgames.dev"
+  },
+  "dependencies": {
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0",
+    "com.unity.modules.screencapture": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0"
+  }
+}

@@ -1,0 +1,35 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="rgbr-root" class="rgbr-root">
+        <ui:VisualElement name="rgbr-window" class="rgbr-window">
+            <ui:Label name="rgbr-heading" class="rgbr-heading" text="Report a bug" />
+            <ui:Label name="rgbr-intro" class="rgbr-intro" />
+            <ui:VisualElement class="rgbr-body">
+                <ui:VisualElement class="rgbr-form">
+                    <ui:Label name="rgbr-title-label" class="rgbr-label" text="Title" />
+                    <ui:TextField name="rgbr-title" class="rgbr-field" max-length="120" />
+                    <ui:Label name="rgbr-description-label" class="rgbr-label" text="What happened?" />
+                    <ui:TextField name="rgbr-description" class="rgbr-field rgbr-field--multiline" multiline="true" max-length="8000" />
+                    <ui:VisualElement name="rgbr-email-row" class="rgbr-row">
+                        <ui:Label name="rgbr-email-label" class="rgbr-label" text="E-mail" />
+                        <ui:TextField name="rgbr-email" class="rgbr-field" max-length="200" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="rgbr-side">
+                    <ui:Image name="rgbr-screenshot" class="rgbr-screenshot" />
+                    <ui:Toggle name="rgbr-include-screenshot" class="rgbr-toggle" />
+                    <ui:Label name="rgbr-attachments-info" class="rgbr-note" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="rgbr-status" class="rgbr-status" />
+            <ui:VisualElement name="rgbr-progress" class="rgbr-progress">
+                <ui:VisualElement name="rgbr-progress-fill" class="rgbr-progress__fill" />
+            </ui:VisualElement>
+            <ui:VisualElement class="rgbr-buttons">
+                <ui:Button name="rgbr-privacy" class="rgbr-link" text="Privacy policy" />
+                <ui:VisualElement class="rgbr-spacer" />
+                <ui:Button name="rgbr-cancel" class="rgbr-button" text="Cancel" />
+                <ui:Button name="rgbr-send" class="rgbr-button rgbr-button--primary" text="Send report" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
